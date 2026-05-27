@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3 - Mate Matika</title>
+    <link rel="stylesheet" href="level3.css">
+</head>
+<body>
+
+    <div id="gameplay-container">
+        <div class="whiteboard">
+            
+            <h1 class="level-instruction">Pilih jawaban yang benar</h1>
+            
+            <div id="quiz-container" class="board-content">
+                </div>
+
+            <button id="btn-next" class="btn-action" onclick="nextPhase()">Lanjut</button>
+
+            <div id="score-screen" class="phase-container score-container" style="display: none;">
+                <h1 id="score-message">KAMU KEREN!</h1>
+                <h2 id="score-number">100</h2>
+                <button class="btn-action" onclick="backToMenu()">Lanjut</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="level3.js"></script>
+</body>
+</html>

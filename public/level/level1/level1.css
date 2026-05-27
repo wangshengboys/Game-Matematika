@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    /* Path disesuaikan keluar 2 folder */
+    background-image: url('../../assets/bg-with-whiteboard.png');
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+}
+
+#gameplay-container {
+    width: 100%; max-width: 1400px; height: 80%;
+    position: relative; display: flex; justify-content: center; align-items: center; padding-bottom: 20px;
+}
+
+.whiteboard { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; }
+.phase-container { display: none; flex-direction: column; width: 100%; height: 100%; align-items: center; }
+.phase-container.active { display: flex; }
+
+.board-content {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 25px; 
+    width: 100%; max-width: 900px; 
+}
+
+.question-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 20px; }
+
+.items-group {
+    display: flex; gap: 10px; flex: 1; 
+    flex-wrap: wrap; /* KHUSUS LEVEL 1: Harus wrap agar 10 mobil tidak tembus layar */
+    justify-content: flex-end; /* Rata Kanan */
+    padding-right: 30px; 
+}
+
+.item-img { height: 45px; max-width: 85px; object-fit: contain; }
+
+.controls-group { display: flex; align-items: center; gap: 15px; flex: 0 0 280px; justify-content: flex-end; }
+.equals-sign { font-size: 40px; font-weight: bold; }
+.number-display { width: 80px; height: 50px; border: 3px solid black; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 30px; font-weight: bold; }
+
+.btn-calc { width: 45px; height: 45px; border: none; border-radius: 8px; color: white; font-size: 30px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
+.btn-calc:active { transform: translateY(4px); box-shadow: none; }
+.btn-plus { background-color: #84cc16; } 
+.btn-minus { background-color: #ef4444; }
+
+.btn-action { background-color: #38bdf8; color: white; border: none; padding: 15px 400px; font-size: 24px; font-weight: bold; border-radius: 15px; cursor: pointer; margin-top: 30px; align-self: center; box-shadow: 0 4px 0 #0284c7; }
+.btn-action:active { transform: translateY(4px); box-shadow: none; }
+
+.score-container { justify-content: center; gap: 40px; }
+#score-message { font-size: 60px; text-transform: uppercase; }
+#score-number { font-size: 150px; }

@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-image: url('../../assets/bg-with-whiteboard.png');
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+}
+
+#gameplay-container { width: 100%; max-width: 1400px; height: 80%; position: relative; display: flex; justify-content: center; align-items: center; padding-bottom: 20px; }
+.whiteboard { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 0px 60px; }
+
+.level-instruction { font-size: 28px; font-weight: 900; margin-bottom: 15px; text-align: center; }
+
+/* Jarak antar 2 soal dikurangi dari 30px jadi 15px */
+.board-content { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 15px; flex: 1; }
+
+/* Kotak Soal Dikecilin Padding & Gap-nya */
+.question-block { display: flex; flex-direction: column; gap: 10px; background: rgba(255, 255, 255, 0.5); padding: 15px 20px; border-radius: 15px; border: 2px dashed #9ca3af; }
+
+/* Teks Soal Cerita Dikecilin jadi 20px */
+.question-text { font-size: 20px; font-weight: bold; line-height: 1.4; color: #1f2937; }
+
+/* Jarak antar opsi jawaban dirapatkan */
+.options-list { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+
+/* Ukuran kotak Opsi A, B, C dikecilkan */
+.option-row { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px 15px; border-radius: 10px; border: 2px solid #e5e7eb; background: white; transition: 0.2s; font-size: 18px; font-weight: bold; }
+.option-row:hover { background-color: #f3f4f6; border-color: #d1d5db; }
+
+/* Lingkaran Abjad A, B, C dikecilkan dari 40px jadi 32px */
+.option-label { width: 32px; height: 32px; font-size: 16px; background-color: #e5e7eb; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #4b5563; font-weight: 900; transition: 0.2s; flex-shrink: 0; }
+
+/* Saat opsi dipilih */
+.option-row.selected { border-color: #38bdf8; background-color: #e0f2fe; }
+.option-row.selected .option-label { background-color: #38bdf8; color: white; box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+
+.btn-action { background-color: #38bdf8; color: white; border: none; padding: 12px 250px; font-size: 22px; font-weight: bold; border-radius: 15px; cursor: pointer; margin-top: auto; align-self: center; box-shadow: 0 4px 0 #0284c7; }
+.btn-action:active { transform: translateY(4px); box-shadow: none; }
+
+.score-container { flex-direction: column; justify-content: center; align-items: center; gap: 200px; width: 100%; height: 100%; }
+#score-message { font-size: 60px; text-transform: uppercase; }
+#score-number { font-size: 150px; font-weight: bold; line-height: 1; }

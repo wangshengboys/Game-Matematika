@@ -1,0 +1,117 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-image: url('../../assets/bg-with-whiteboard.png');
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+}
+
+#gameplay-container { width: 100%; max-width: 1400px; height: 80%; position: relative; display: flex; justify-content: center; align-items: center; padding-bottom: 20px; }
+.whiteboard { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 0px 40px; }
+
+.level-instruction { font-size: 28px; font-weight: 900; margin-bottom: 15px; text-align: center; color: #1f2937; }
+
+/* Grid TTS 7x7 */
+.crossword-grid {
+    display: grid;
+    grid-template-columns: repeat(11, 48px); /* Disesuaikan agar muat 11 kotak sebaris */
+    grid-template-rows: repeat(9, 48px);
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+/* Sel Teks Statis (Simbol & Angka Mati) */
+.static-cell {
+    background-color: #1f2937; 
+    color: white;
+    font-size: 24px; /* Dikecilkan sedikit agar pas di kotak 48px */
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 #111827;
+}
+
+/* Kotak Kosong (Dropzone) */
+.dropzone {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 3px dashed #ef4444; /* Berubah jadi merah agar sangat jelas bagi anak-anak */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+/* Efek saat angka melayang di atas kotak kosong */
+.dropzone.hovered {
+    background-color: #e0f2fe;
+    border-color: #38bdf8;
+    transform: scale(1.05);
+}
+
+/* Wadah Pilihan Angka di Bawah */
+.number-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px; /* Jarak antar angka dirapatkan sedikit */
+    width: 100%;
+    max-width: 750px; /* Diperlebar agar muat lebih banyak sebaris */
+    min-height: fit-content; /* KUNCI: Pastikan kotak putih ikut melar ke bawah */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    border: 2px solid #e5e7eb;
+    margin-bottom: 40px; /* Jarak ekstra biar aman dari tombol Selesai */
+}
+
+/* Angka yang Bisa Ditarik (Draggable) */
+.draggable-number {
+    width: 50px; /* Dikecilkan sedikit dari 55px biar nggak sumpek */
+    height: 50px;
+    background-color: #38bdf8;
+    color: white;
+    font-size: 26px; /* Font disesuaikan */
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 #0284c7;
+    cursor: grab;
+    user-select: none;
+}
+
+.draggable-number:active {
+    cursor: grabbing;
+}
+
+/* Tombol Aksi */
+.btn-action { 
+    background-color: #38bdf8; 
+    color: white; 
+    border: none; 
+    padding: 12px 200px; 
+    font-size: 22px; 
+    font-weight: bold; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    margin-top: 10px; /* Diubah agar tidak berebut ruang dengan number-bank */
+    box-shadow: 0 4px 0 #0284c7; 
+}
+.btn-action:active { transform: translateY(4px); box-shadow: none; }
+
+.score-container { flex-direction: column; justify-content: center; align-items: center; gap: 30px; width: 100%; height: 100%; }
+#score-message { font-size: 60px; text-transform: uppercase; }
+#score-number { font-size: 150px; font-weight: bold; line-height: 1; }
+
+.dropzone .draggable-number {
+    width: 100%;      /* Penuhi seluruh ruang kotak merah */
+    height: 100%;
+    border-radius: 4px; /* Lekukannya disesuaikan biar lebih masuk akal */
+    box-shadow: none;   /* Hilangkan efek bayangan 3D agar terlihat datar nempel di papan */
+    font-size: 24px;    /* Sesuaikan ukuran font dengan ruang yang ada */
+    cursor: grab;
+}

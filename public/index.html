@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mate Matika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+
+        <div id="screen-main-menu" class="screen active">
+            <img src="assets/title-matematika.png" alt="Mate Matika" class="title-image">
+            
+            <div class="menu-buttons">
+                <button onclick="changeScreen('screen-new-game')">Main Baru</button>
+                <button onclick="loadContinueScreen()">Main Lagi</button>
+                <button onclick="loadLeaderboardScreen()">Juara</button>
+            </div>
+        </div>
+
+       <div id="screen-new-game" class="screen">
+            <img src="assets/title-matematika.png" alt="Mate Matika" class="title-image">
+            
+            <h3 class="input-label">Masukan nama kamu</h3>
+            <input type="text" id="player-name-input" placeholder="Nama Kamu..." autocomplete="off">
+            
+            <div class="menu-buttons">
+                <button onclick="startNewGame()">Main</button>
+                <button onclick="changeScreen('screen-main-menu')">Kembali</button>
+            </div>
+        </div>
+
+        <div id="screen-continue" class="screen">
+            
+            <div class="continue-layout">
+                <div class="left-side">
+                    <img src="assets/title-matematika.png" alt="Mate Matika" class="title-image-side">
+                </div>
+
+                <div class="right-side">
+                    <h2 class="continue-title">Pilih Nama Kamu</h2>
+                    
+                    <div class="white-box">
+                        <div id="user-list-container">
+                            </div>
+
+                        <div class="pagination-btns">
+                            <button class="btn-prev" onclick="prevContinuePage()">Sebelumnya</button>
+                            <button class="btn-next" onclick="nextContinuePage()">Selanjutnya</button>
+                        </div>
+                    </div>
+
+                    <div class="bottom-action-btns" style="margin-top: 25px;">
+                        <button onclick="changeScreen('screen-main-menu')">Kembali</button>
+                        <button onclick="playContinuedGame()">Main</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="screen-leaderboard" class="screen">
+            
+            <div class="leaderboard-header">
+                <img src="assets/leaderboard-text.png" alt="Leaderboard" class="leaderboard-title">
+                <button class="btn-menu" onclick="changeScreen('screen-main-menu')">Menu</button>
+            </div>
+
+            <div class="leaderboard-box">
+                
+                <div class="leaderboard-row row-header">
+                    <div class="col-nama">Nama</div>
+                    <div class="col-skor">Skor</div>
+                </div>
+
+                <div id="leaderboard-list-container">
+                    </div>
+
+                <div class="pagination-btns" style="margin-top: 15px;">
+                    <button class="btn-prev" onclick="prevLeaderboardPage()">Sebelumnya</button>
+                    <button class="btn-next" onclick="nextLeaderboardPage()">Selanjutnya</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="screen-level" class="screen">
+            <img src="assets/level-text.png" alt="Pilih Level" class="level-title">
+            
+            <div id="level-buttons-container" class="level-container">
+                </div>
+
+            <button class="btn-back-level" onclick="changeScreen('screen-main-menu')">Kembali ke Menu</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
